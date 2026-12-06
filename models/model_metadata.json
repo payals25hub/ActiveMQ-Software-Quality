@@ -1,0 +1,82 @@
+{
+  "training_date": "2026-12-06",
+  "trained_at": "2026-12-06T17:17:31.817896+05:30",
+  "training_duration_seconds": 3.3076943999622017,
+  "candidate_fit_seconds": 2.8072978999698535,
+  "scikit_learn_version": "1.9.1",
+  "random_state": 42,
+  "feature_order": [
+    "la",
+    "ld",
+    "kamei_nf",
+    "kamei_nd",
+    "kamei_ns"
+  ],
+  "model_type": "HistGradientBoostingClassifier",
+  "candidate": "HistGradientBoosting (leaves=7)",
+  "model_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 100,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 30,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "target": {
+    "name": "observed_szz_fix_within_180d",
+    "data_type": "int8",
+    "horizon_days": 180,
+    "window": "(committer_date, committer_date + 180 days]",
+    "definition": "Whether the commit-file record receives an observed SZZ bug-fix link within 180 days.",
+    "zero": "No observed qualifying link within 180 days. Later fixes and undetected defects are possible.",
+    "one": "At least one observed SZZ bug-fix link has a fixing-commit timestamp within 180 days."
+  },
+  "threshold": 0.7678034540918308,
+  "default_threshold": 0.5,
+  "threshold_rule": "Positive when score >= threshold.",
+  "selection": {
+    "split": "validation",
+    "metric": "average_precision",
+    "score": 0.2605015580276679,
+    "ties": "First candidate in declared order."
+  },
+  "threshold_selection": {
+    "split": "validation",
+    "metric": "F1",
+    "ties": "Highest threshold."
+  },
+  "input_sha256": {
+    "train": "be9856b8d6b1e072cbf9123baa9b863683119e166e269254ab0539e5ef18c3f9",
+    "validation": "544c902d05d71346ca9f8dad73b93740c692a09bef43b7ead4dc09ec6f51d856"
+  },
+  "model_sha256": "866fd9ef735cdfcfb05670cff7a052f4ec3f57ae57b69338efd31ac4e0fdbd09",
+  "validation_scores_sha256": "997ae8babb7c14ce012ab7f1c73ee9de03af4a7edecfb38af01aa76371e38bad",
+  "dummy_training_prior": 0.04544210238160416,
+  "reload_predictions_identical": true,
+  "test_read_during_training": false,
+  "scores_calibrated": false,
+  "probability_note": "Raw predict_proba scores from class-weighted candidates are uncalibrated. The dummy score is the empirical training class prior.",
+  "dataset_limitations": [
+    "The export and upstream sources do not establish an ActiveMQ label-completeness cutoff. The maximum exported change time is an assumed follow-up bound. The maximum observed fixing timestamp and the 2017 feature-row limit do not establish label coverage.",
+    "Fix committer time measures the event time. Issue linkage, classification and SZZ attribution may have been recorded later, and historical label ingestion times are unavailable.",
+    "Target zero describes an absence of observed qualifying links within 180 days. A record can still have a later observed fix or an undetected defect. SZZ can miss or misattribute defects.",
+    "Feature formulas are supported by upstream source. Row-wise parity with a live ActiveMQ checkout and the exact historical tool configuration remain unverified."
+  ],
+  "provisional_observation_bound_utc": "2017-12-22T23:16:14+00:00",
+  "observation_cutoff_verified": false
+}

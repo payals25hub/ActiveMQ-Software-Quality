@@ -1,0 +1,72 @@
+{
+  "analyzer/audit_dataset.py": {
+    "sha256": "2eb08a34b8cc492bf7b7ecc6631006704a4b1bd9e18d3079c45519882ffdb289",
+    "bytes": 24071
+  },
+  "analyzer/git_analyzer.py": {
+    "sha256": "722769c79ea89e775bfdcdd37b80a507fb5d9c933472b9d652c98e08299b07d6",
+    "bytes": 4839
+  },
+  "dashboard/app.py": {
+    "sha256": "ebed4a9b66a4ed4bf4e5049ee54554cd69ed0197e9210cd1d8511e5ec71c1cd7",
+    "bytes": 18783
+  },
+  "digital_twin/replay.py": {
+    "sha256": "55680f27ac44b5d35232eed7d06200cfc42abb55baaf491a8c2de51cefb058d0",
+    "bytes": 1966
+  },
+  "digital_twin/state_manager.py": {
+    "sha256": "58ca26466ee9026a2fa7b724530c8978fccac6a739bddd765bd956eb2f7711ba",
+    "bytes": 9179
+  },
+  "digital_twin/twin_engine.py": {
+    "sha256": "496a4703b710b407b8dd073d1eebdf596cff3621b0ac6b1ed99fc61da631a2ff",
+    "bytes": 6662
+  },
+  "ml/evaluate_models.py": {
+    "sha256": "61994efeac24e606a597c9588e154fee1196d20f128e31e567fb5f9027d25da1",
+    "bytes": 11816
+  },
+  "ml/predict.py": {
+    "sha256": "b49b3502e1a65187b95d05921bf0075ee57a9d213fefd0801ef6ea04034744d1",
+    "bytes": 2918
+  },
+  "ml/preprocess.py": {
+    "sha256": "a73cfb5ffbed7b7be1cbbc8f43932c1db8fd96ada47db7f71e8140379042e41c",
+    "bytes": 20271
+  },
+  "ml/train_models.py": {
+    "sha256": "db7263ba3c9c864399064c21b94b8064e9c4e76a26e70dc0d2800fcaee37f85e",
+    "bytes": 8342
+  },
+  "models/best_model.joblib": {
+    "sha256": "866fd9ef735cdfcfb05670cff7a052f4ec3f57ae57b69338efd31ac4e0fdbd09",
+    "bytes": 97984
+  },
+  "models/feature_schema.json": {
+    "sha256": "8944f47248e009d06e1d381a1b8f4e8d54ad390bab41a104c12cf2c117cbba1f",
+    "bytes": 3453
+  },
+  "models/model_metadata.json": {
+    "sha256": "ed5ca5281346cf16a265e6505cc889d2453eb52c0bd89a7cf1cc8fcbc4921b17",
+    "bytes": 3610
+  },
+  "watcher/repo_watcher.py": {
+    "sha256": "207c5353b569f3e5cc2547ae5c7ccbc7fb841040c16cd967e42608d6db2eafe3",
+    "bytes": 2415
+  },
+  "data/digital_twin.db": {
+    "sha256": "e8d3b7376f15387882a9ac7c717687db1e2aad10cf23c66f114c473235d6d664",
+    "bytes": 1564672,
+    "sqlite_integrity_check": [
+      "ok"
+    ]
+  },
+  "data/digital_twin_live.db": {
+    "sha256": "b1f582352d5c22f4bc0a95672de1e67b6377f7d11efc34f09f98df6244380f5e",
+    "bytes": 1478656,
+    "sqlite_integrity_check": [
+      "ok"
+    ]
+  }
+}

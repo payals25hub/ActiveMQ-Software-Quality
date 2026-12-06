@@ -1,0 +1,12 @@
+{
+  "repository": "repositories/activemq",
+  "database": "state/stage7/activemq.sqlite3",
+  "branch": "main",
+  "initial_commit": "HEAD",
+  "debounce_seconds": 0.25,
+  "poll_seconds": 2.0,
+  "batch_size": 20,
+  "watchdog_backend": "auto",
+  "watchdog_poll_seconds": 0.5,
+  "ignored_directories": ["target", "build", "out", ".idea", ".vscode", ".gradle", "node_modules"]
+}

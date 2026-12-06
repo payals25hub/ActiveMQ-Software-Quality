@@ -1,0 +1,216 @@
+{
+  "dataset": "data/raw/activemq.csv.gz",
+  "sha256": "37d2635b7f6e9ccec8ffe80e2b3d8755ab3c7be148a732c260e343b4969e3fce",
+  "sources": {
+    "schema_and_labels": "https://github.com/smartshark/promise-challenge/blob/main/dataset.md",
+    "published_file_listing": "https://github.com/smartshark/promise-challenge/tree/main/data"
+  },
+  "provenance": "The published release lists the same filename and documents the observed schema and fix fields. Local archive identity was not compared byte-for-byte with the upstream file.",
+  "method": {
+    "chunk_rows": 128,
+    "metadata_columns": [
+      "commit",
+      "committer_date",
+      "file",
+      "oldest_name",
+      "change_type"
+    ],
+    "missing_tokens": [
+      "",
+      "NA",
+      "N/A",
+      "NULL",
+      "null",
+      "None",
+      "NaN",
+      "nan",
+      "NaT",
+      "<NA>",
+      "NAN",
+      "Null",
+      "n/a",
+      "#N/A",
+      "-NaN",
+      "-nan"
+    ],
+    "infinite_tokens": [
+      "inf",
+      "Inf",
+      "INF",
+      "infinity",
+      "Infinity",
+      "INFINITY",
+      "+inf",
+      "+Inf",
+      "+INF",
+      "+infinity",
+      "+Infinity",
+      "+INFINITY",
+      "-inf",
+      "-Inf",
+      "-INF",
+      "-infinity",
+      "-Infinity",
+      "-INFINITY"
+    ],
+    "constant_definition": "Exact raw CSV token equality. Also evaluated after ignoring missing tokens. All-missing columns are excluded from the observed-only count.",
+    "split": "Sort commits by UTC committer date then SHA. Floor cumulative cutoffs at 70% and 85%. For a conflicting commit date, use the earliest date.",
+    "fix_time": "Assume the offset-free label timestamp is UTC. Compare against recorded UTC committer dates for fix hashes present in this CSV."
+  },
+  "rows": 29844,
+  "columns": 5933,
+  "unique_commits": 5650,
+  "unique_files": 6650,
+  "unique_oldest_names": 3469,
+  "start_utc": "2005-12-12 17:53:59+00:00",
+  "end_utc": "2017-12-22 23:16:14+00:00",
+  "change_types": {
+    "ModificationType.ADD": 3486,
+    "ModificationType.MODIFY": 21466,
+    "ModificationType.DELETE": 1237,
+    "ModificationType.RENAME": 3186,
+    "ModificationType.UNKNOWN": 469
+  },
+  "fix_feature_values": {
+    "fix_bug": {
+      "False": 15870,
+      "True": 13974
+    },
+    "kamei_fix": {
+      "False": 15870,
+      "True": 13974
+    }
+  },
+  "columns_by_category": {
+    "Static source code metrics": 3509,
+    "Process and historical change metrics": 37,
+    "Commit metadata": 5,
+    "Bug-inducing labels": 2380,
+    "Potential data leakage features": 2,
+    "Other or unknown features": 0
+  },
+  "quality": {
+    "duplicate_header_names": 0,
+    "duplicate_commit_file_keys": 0,
+    "excess_commit_file_rows": 0,
+    "rows_in_duplicate_keys": 0,
+    "commits_with_conflicting_dates": 0,
+    "invalid_metadata": {},
+    "missing_cells": 0,
+    "columns_with_missing": 0,
+    "all_missing_columns": 0,
+    "infinite_cells": 0,
+    "columns_with_infinite": 0,
+    "constant_raw_columns": 363,
+    "constant_nonmissing_columns": 363
+  },
+  "labels": {
+    "columns": 2380,
+    "distinct_issues": 1448,
+    "distinct_fix_commits": 2266,
+    "example_header": "induces__AMQ-6606__d53b8f8d424e3cf51646b215007fc017717edf44__2017-02-21 17:04:00",
+    "fix_date_start_utc_assumed": "2005-12-30 18:09:24+00:00",
+    "fix_date_end_utc_assumed": "2020-03-04 20:46:00+00:00",
+    "label_headers_with_fix_hash_in_dataset": 1846,
+    "matching_fix_dates_for_those_headers": 1846,
+    "cell_counts": {
+      "positive": 8468,
+      "negative": 71020252
+    },
+    "unexpected_values": {},
+    "target_valid_for_observed_labels": true,
+    "semantics": "Positive means at least one documented SZZ link from this file change to a later-observed bug fix. Negative means no observed link in this export. Real defect status remains imperfect because of labeling errors and censoring.",
+    "overall_balance": {
+      "positive_rows": 3934,
+      "negative_rows": 25910,
+      "positive_pct": 13.1819,
+      "negative_pct": 86.8181,
+      "negative_to_positive_ratio": 6.5862
+    },
+    "chronology_anomalies": {
+      "fix_before_change_links": 0,
+      "fix_equal_change_links": 0,
+      "rows_with_fix_before_change": 0
+    }
+  },
+  "temporal_splits": [
+    {
+      "split": "train",
+      "commits": 3955,
+      "start_utc": "2005-12-12 17:53:59+00:00",
+      "end_utc": "2013-01-09 13:53:12+00:00",
+      "ties_previous_split": false,
+      "rows": 24981,
+      "observed_positive_rows": 3180,
+      "class_balance": {
+        "positive_rows": 3180,
+        "negative_rows": 21801,
+        "positive_pct": 12.7297,
+        "negative_pct": 87.2703,
+        "negative_to_positive_ratio": 6.8557
+      },
+      "boundary_availability": {
+        "first_fix_at_or_after_validation": 632,
+        "any_fix_at_or_after_validation": 1023,
+        "links_at_or_after_validation": 2146,
+        "first_fix_at_or_after_test": 219,
+        "any_fix_at_or_after_test": 516,
+        "links_at_or_after_test": 1003
+      }
+    },
+    {
+      "split": "validation",
+      "commits": 847,
+      "start_utc": "2013-01-09 15:48:15+00:00",
+      "end_utc": "2015-02-12 18:00:58+00:00",
+      "ties_previous_split": false,
+      "rows": 2308,
+      "observed_positive_rows": 458,
+      "class_balance": {
+        "positive_rows": 458,
+        "negative_rows": 1850,
+        "positive_pct": 19.844,
+        "negative_pct": 80.156,
+        "negative_to_positive_ratio": 4.0393
+      },
+      "boundary_availability": {
+        "first_fix_at_or_after_test": 181,
+        "any_fix_at_or_after_test": 242,
+        "links_at_or_after_test": 478
+      }
+    },
+    {
+      "split": "test",
+      "commits": 848,
+      "start_utc": "2015-02-13 12:01:50+00:00",
+      "end_utc": "2017-12-22 23:16:14+00:00",
+      "ties_previous_split": false,
+      "rows": 2555,
+      "observed_positive_rows": 296,
+      "class_balance": {
+        "positive_rows": 296,
+        "negative_rows": 2259,
+        "positive_pct": 11.5851,
+        "negative_pct": 88.4149,
+        "negative_to_positive_ratio": 7.6318
+      },
+      "boundary_availability": {}
+    }
+  ],
+  "live_candidates": {
+    "la, ld, kamei_la, kamei_ld": "Use git diff --numstat against an explicit parent and handle root commits, renames, deletions, binary files and merge parent policy. Verify whether each field uses file or commit scope and raw or transformed churn.",
+    "kamei_nf, kamei_nd, kamei_ns, kamei_entropy": "Use changed paths and patch line counts from the same parent diff. Verify file filters, directory and subsystem definitions and entropy normalization.",
+    "age, nuc, adev, kamei_age, kamei_nuc, kamei_ndev": "Traverse history reachable from the chosen parent with rename and author identity rules. Verify time units, history windows, branch scope and whether the current change contributes.",
+    "current_LOC_file, parent_LOC_file, delta_LOC_file and Java complexity metrics": "Check out both trees and match the OpenStaticAnalyzer version, Java parsing, file filters, LOC conventions and aggregation. Deleted and added files need the original sentinel rules.",
+    "sm_current_WD, sm_parent_WD and current_PMD_*": "Run matching PMD rules and OpenStaticAnalyzer integration on both snapshots. Verify warning density denominator and scope. System warnings and clone metrics require project-wide context."
+  },
+  "risks": [
+    "All induces__ columns are retrospective outcomes. Their names encode issue IDs, fix hashes and fix dates.",
+    "fix_bug can depend on issue linking or classification after the commit. kamei_fix may be a commit-message heuristic available immediately, but its implementation and timing were not verified. Both are flagged pending provenance.",
+    "oldest_name is usable only if rename history stops at prediction time. File paths and commit timestamps can encode project era or component identity. Commit SHA is an identifier.",
+    "History metrics need ancestor-only extraction. Export-wide contributor denominators, identity resolution, branch selection and rename canonicalization can use future data.",
+    "Current static and churn metrics assume prediction after the proposed diff is available. Parent selection and analyzer parity were not verified against a live ActiveMQ checkout.",
+    "A fix timestamp is a proxy for earliest possible label availability. Jira classification and SZZ processing may occur later. A row with no observed link may be censored, especially near the export end. The last row or fix date does not establish complete observation coverage.",
+    "The split is descriptive. A point-in-time evaluation needs an observation horizon and as-of label construction at each boundary. Late positives must not be recoded as known negatives."
+  ]
+}

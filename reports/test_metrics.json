@@ -1,0 +1,167 @@
+{
+  "selected_model": "HistGradientBoosting (leaves=7)",
+  "score_note": "Raw predict_proba scores from class-weighted candidates are uncalibrated. The dummy score is the empirical training class prior.",
+  "validation_threshold_comparison": {
+    "tuned": {
+      "threshold": 0.7678034540918308,
+      "accuracy": 0.8439073514602216,
+      "precision": 0.2677966101694915,
+      "recall": 0.45664739884393063,
+      "f1": 0.33760683760683763,
+      "f2": 0.4002026342451874,
+      "roc_auc": 0.7555372406734917,
+      "average_precision": 0.2605015580276679,
+      "balanced_accuracy": 0.6687539255664772,
+      "mcc": 0.2676227454710468,
+      "confusion_matrix": [
+        [
+          1597,
+          216
+        ],
+        [
+          94,
+          79
+        ]
+      ],
+      "predicted_positives": 295
+    },
+    "default": {
+      "threshold": 0.5,
+      "accuracy": 0.4375629405840886,
+      "precision": 0.12179487179487179,
+      "recall": 0.8786127167630058,
+      "f1": 0.2139338494018297,
+      "f2": 0.3917525773195876,
+      "roc_auc": 0.7555372406734917,
+      "average_precision": 0.2605015580276679,
+      "balanced_accuracy": 0.6370449132629149,
+      "mcc": 0.15994821435439513,
+      "confusion_matrix": [
+        [
+          717,
+          1096
+        ],
+        [
+          21,
+          152
+        ]
+      ],
+      "predicted_positives": 1248
+    }
+  },
+  "test": {
+    "selected_tuned": {
+      "threshold": 0.7678034540918308,
+      "accuracy": 0.8674257828385522,
+      "precision": 0.19141914191419143,
+      "recall": 0.4172661870503597,
+      "f1": 0.26244343891402716,
+      "f2": 0.33760186263096625,
+      "roc_auc": 0.7952012527908707,
+      "average_precision": 0.20975819848439908,
+      "balanced_accuracy": 0.6558313693872488,
+      "mcc": 0.2189730072830997,
+      "confusion_matrix": [
+        [
+          2075,
+          245
+        ],
+        [
+          81,
+          58
+        ]
+      ]
+    },
+    "selected_default": {
+      "threshold": 0.5,
+      "accuracy": 0.47946319642130947,
+      "precision": 0.09220872051465333,
+      "recall": 0.9280575539568345,
+      "f1": 0.16775032509752927,
+      "f2": 0.329923273657289,
+      "roc_auc": 0.7952012527908707,
+      "average_precision": 0.20975819848439908,
+      "balanced_accuracy": 0.6903218804266931,
+      "mcc": 0.177504071176413,
+      "confusion_matrix": [
+        [
+          1050,
+          1270
+        ],
+        [
+          10,
+          129
+        ]
+      ]
+    },
+    "dummy_prior": {
+      "threshold": 0.5,
+      "accuracy": 0.9434729564863765,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.05652704351362343,
+      "balanced_accuracy": 0.5,
+      "mcc": 0.0,
+      "confusion_matrix": [
+        [
+          2320,
+          0
+        ],
+        [
+          139,
+          0
+        ]
+      ]
+    }
+  },
+  "test_rows": 2459,
+  "test_positive_rows": 139,
+  "confusion_matrix_order": {
+    "rows": "actual 0, 1",
+    "columns": "predicted 0, 1"
+  },
+  "test_sha256": "ac1dee5fc68da8d75dc30feb3870e905999bd6ae8fe7441d33498e04e8796a1e",
+  "test_permutation_importance": [
+    {
+      "feature": "la",
+      "mean_ap_drop": 0.11294991605855054,
+      "std_ap_drop": 0.008355041291189337
+    },
+    {
+      "feature": "ld",
+      "mean_ap_drop": 0.06007223346408308,
+      "std_ap_drop": 0.014263502588870937
+    },
+    {
+      "feature": "kamei_nf",
+      "mean_ap_drop": 0.06678102720051811,
+      "std_ap_drop": 0.013399576257653345
+    },
+    {
+      "feature": "kamei_nd",
+      "mean_ap_drop": 0.033900335867210286,
+      "std_ap_drop": 0.014318111867858824
+    },
+    {
+      "feature": "kamei_ns",
+      "mean_ap_drop": 0.01526563093178691,
+      "std_ap_drop": 0.009354137211832186
+    }
+  ],
+  "verification": {
+    "reload_matches_validation": true,
+    "overlapping_commits": 0,
+    "temporal_maturity_under_provisional_bound": true,
+    "model_and_threshold_frozen_before_test": true,
+    "predictor_allowlist": [
+      "la",
+      "ld",
+      "kamei_nf",
+      "kamei_nd",
+      "kamei_ns"
+    ]
+  }
+}

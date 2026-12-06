@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "extractor": "src/extract_git_features.py",
+  "row_key_location": "metadata.csv, same row order",
+  "input_columns_include_metadata_or_labels": false,
+  "missing_value": "Empty CSV cell or null at live API boundary. See extraction_status.csv.",
+  "java_encoding_policy": "UTF-8 then Windows-1252, both strict",
+  "git_policy": "Full first-parent history; Myers text diff; 50% rename detection with candidate limit 1000",
+  "features": [
+    {
+      "name": "file_additions",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Git numstat added lines for the first-parent diff; old-path projection adds zero",
+      "nullable": true
+    },
+    {
+      "name": "file_deletions",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Git numstat deleted lines; old-path projection uses parent physical LOC",
+      "nullable": true
+    },
+    {
+      "name": "file_churn",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "File additions plus deletions",
+      "nullable": true
+    },
+    {
+      "name": "current_loc",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Physical lines including blanks and comments after CRLF and CR normalization",
+      "nullable": true
+    },
+    {
+      "name": "previous_loc",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Physical lines in first-parent Java blob; detected rename uses its old path",
+      "nullable": true
+    },
+    {
+      "name": "current_method_count",
+      "logical_type": "integer",
+      "unit": "declarations",
+      "definition": "Current Java methods, constructors and compact constructors, including declarations without a body",
+      "nullable": true
+    },
+    {
+      "name": "current_class_count",
+      "logical_type": "integer",
+      "unit": "declarations",
+      "definition": "Current named class, interface, enum, record and annotation-type declarations",
+      "nullable": true
+    },
+    {
+      "name": "current_cyclomatic_complexity",
+      "logical_type": "integer",
+      "unit": "complexity",
+      "definition": "Sum over callable bodies of one plus branch nodes, non-default switch labels and short-circuit operators",
+      "nullable": true
+    },
+    {
+      "name": "prior_file_changes",
+      "logical_type": "integer",
+      "unit": "changes",
+      "definition": "Earlier first-parent Java path content events within the current path lifetime, including birth",
+      "nullable": true
+    },
+    {
+      "name": "file_age_days",
+      "logical_type": "number",
+      "unit": "days",
+      "definition": "Seconds since earliest timestamp-eligible event in path lifetime divided by 86400",
+      "nullable": true
+    },
+    {
+      "name": "days_since_previous_change",
+      "logical_type": "number",
+      "unit": "days",
+      "definition": "Seconds since latest timestamp-eligible event in path lifetime divided by 86400",
+      "nullable": true
+    },
+    {
+      "name": "prior_file_developers",
+      "logical_type": "integer",
+      "unit": "authors",
+      "definition": "Distinct nonempty normalized author emails in eligible prior path events",
+      "nullable": true
+    },
+    {
+      "name": "developer_prior_commits",
+      "logical_type": "integer",
+      "unit": "commits",
+      "definition": "Earlier first-parent commits by the current normalized author email with timestamp at or before this commit",
+      "nullable": true
+    },
+    {
+      "name": "prior_file_changes_30d",
+      "logical_type": "integer",
+      "unit": "changes",
+      "definition": "Prior path content events at most 30 elapsed days old",
+      "nullable": true
+    },
+    {
+      "name": "prior_file_changes_90d",
+      "logical_type": "integer",
+      "unit": "changes",
+      "definition": "Prior path content events at most 90 elapsed days old",
+      "nullable": true
+    },
+    {
+      "name": "prior_average_file_churn",
+      "logical_type": "number",
+      "unit": "lines per change",
+      "definition": "Mean known numstat churn over eligible prior path events",
+      "nullable": true
+    },
+    {
+      "name": "commit_additions",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Added text lines across all first-parent diff paths; binary numstat omitted",
+      "nullable": true
+    },
+    {
+      "name": "commit_deletions",
+      "logical_type": "integer",
+      "unit": "lines",
+      "definition": "Deleted text lines across all first-parent diff paths; binary numstat omitted",
+      "nullable": true
+    },
+    {
+      "name": "commit_changed_files",
+      "logical_type": "integer",
+      "unit": "paths",
+      "definition": "All first-parent change entries; one entry per detected rename, includes binary and mode entries",
+      "nullable": true
+    },
+    {
+      "name": "commit_changed_directories",
+      "logical_type": "integer",
+      "unit": "directories",
+      "definition": "Distinct full directory paths in the first-parent diff; includes root when applicable",
+      "nullable": true
+    },
+    {
+      "name": "commit_changed_subsystems",
+      "logical_type": "integer",
+      "unit": "subsystems",
+      "definition": "Distinct first path components representing directories; root files share a root bucket",
+      "nullable": true
+    },
+    {
+      "name": "commit_churn_entropy",
+      "logical_type": "number",
+      "unit": "bits",
+      "definition": "Shannon entropy over per-path known nonzero added-plus-deleted line shares",
+      "nullable": true
+    },
+    {
+      "name": "churn_to_previous_loc",
+      "logical_type": "number",
+      "unit": "ratio",
+      "definition": "File churn divided by max(previous LOC, 1)",
+      "nullable": true
+    },
+    {
+      "name": "complexity_per_method",
+      "logical_type": "number",
+      "unit": "ratio",
+      "definition": "Current callable-body complexity divided by max(current method count, 1)",
+      "nullable": true
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "status": "provisional",
+  "horizon_days": 180,
+  "observation_cutoff_verified": false,
+  "assumed_followup_bound_utc": "2017-12-22T23:16:14+00:00",
+  "source_archive_sha256": "37d2635b7f6e9ccec8ffe80e2b3d8755ab3c7be148a732c260e343b4969e3fce",
+  "published_git_blob": "e830522e859f0210cf86af8878b0720bbd94970a",
+  "input_rows": 29844,
+  "retained_rows": 26363,
+  "excluded_rows": 3481,
+  "split_rule": "Start from cumulative 70% and 85% commit cuts in UTC order, moving timestamp ties into the later subset. Require train and validation horizon ends strictly before the next preliminary subset begins. The follow-up bound is inclusive.",
+  "exclusion_order": [
+    "boundary_gap",
+    "insufficient_assumed_followup"
+  ],
+  "target": {
+    "name": "observed_szz_fix_within_180d",
+    "data_type": "int8",
+    "horizon_days": 180,
+    "window": "(committer_date, committer_date + 180 days]",
+    "definition": "Whether the commit-file record receives an observed SZZ bug-fix link within 180 days.",
+    "zero": "No observed qualifying link within 180 days. Later fixes and undetected defects are possible.",
+    "one": "At least one observed SZZ bug-fix link has a fixing-commit timestamp within 180 days."
+  },
+  "preliminary_boundaries": {
+    "validation_start_utc": "2013-01-09T15:48:15+00:00",
+    "test_start_utc": "2015-02-13T12:01:50+00:00"
+  },
+  "splits": {
+    "train": {
+      "boundary_gap": 3063,
+      "insufficient_assumed_followup": 0,
+      "retained": 21918,
+      "preliminary_rows": 24981,
+      "preliminary_commits": 3955,
+      "fully_excluded_commits": 325,
+      "excluded_date_ranges": {
+        "boundary_gap": {
+          "start_utc": "2012-07-16T12:11:13+00:00",
+          "end_utc": "2013-01-09T13:53:12+00:00"
+        }
+      },
+      "shape": [
+        21918,
+        11
+      ],
+      "commits": 3630,
+      "positive": 996,
+      "negative": 20922,
+      "retained_with_first_fix_after_horizon": 1965,
+      "positive_pct": 4.5442,
+      "start_utc": "2005-12-12T17:53:59+00:00",
+      "end_utc": "2012-07-13T14:10:31+00:00",
+      "last_horizon_end_utc": "2013-01-09T14:10:31+00:00"
+    },
+    "validation": {
+      "boundary_gap": 322,
+      "insufficient_assumed_followup": 0,
+      "retained": 1986,
+      "preliminary_rows": 2308,
+      "preliminary_commits": 847,
+      "fully_excluded_commits": 143,
+      "excluded_date_ranges": {
+        "boundary_gap": {
+          "start_utc": "2014-08-18T17:23:56+00:00",
+          "end_utc": "2015-02-12T18:00:58+00:00"
+        }
+      },
+      "shape": [
+        1986,
+        11
+      ],
+      "commits": 704,
+      "positive": 173,
+      "negative": 1813,
+      "retained_with_first_fix_after_horizon": 219,
+      "positive_pct": 8.711,
+      "start_utc": "2013-01-09T15:48:15+00:00",
+      "end_utc": "2014-08-15T18:23:14+00:00",
+      "last_horizon_end_utc": "2015-02-11T18:23:14+00:00"
+    },
+    "test": {
+      "boundary_gap": 0,
+      "insufficient_assumed_followup": 96,
+      "retained": 2459,
+      "preliminary_rows": 2555,
+      "preliminary_commits": 848,
+      "fully_excluded_commits": 53,
+      "excluded_date_ranges": {
+        "insufficient_assumed_followup": {
+          "start_utc": "2017-07-07T15:01:49+00:00",
+          "end_utc": "2017-12-22T23:16:14+00:00"
+        }
+      },
+      "shape": [
+        2459,
+        11
+      ],
+      "commits": 795,
+      "positive": 139,
+      "negative": 2320,
+      "retained_with_first_fix_after_horizon": 143,
+      "positive_pct": 5.6527,
+      "start_utc": "2015-02-13T12:01:50+00:00",
+      "end_utc": "2017-06-24T12:59:45+00:00",
+      "last_horizon_end_utc": "2017-12-21T12:59:45+00:00"
+    }
+  },
+  "selected_features": [
+    "la",
+    "ld",
+    "kamei_nf",
+    "kamei_nd",
+    "kamei_ns"
+  ],
+  "excluded_features": {
+    "induces__*": "Retrospective issue/fix outcome matrix. Used only to construct the target.",
+    "fix_bug, kamei_fix": "Excluded as requested. Public Gierlappen source assigns both from the commit-message keyword heuristic.",
+    "age, nuc, comm, adev, ddev": "Source defines age from the previous tracked date (whole days, zero if none), nuc as tracked changes with exactly one modification, comm as tracked commit count, and adev/ddev as tracked author counts. Export parity depends on traversal, rename lineage, state updates and identity, so these are withheld.",
+    "other history and process features": "Exact as-of/source parity was not established.",
+    "static code, PMD and warning metrics": "Matching live analyzer extraction was not established."
+  },
+  "limitations": [
+    "The export and upstream sources do not establish an ActiveMQ label-completeness cutoff. The maximum exported change time is an assumed follow-up bound. The maximum observed fixing timestamp and the 2017 feature-row limit do not establish label coverage.",
+    "Fix committer time measures the event time. Issue linkage, classification and SZZ attribution may have been recorded later, and historical label ingestion times are unavailable.",
+    "Target zero describes an absence of observed qualifying links within 180 days. A record can still have a later observed fix or an undetected defect. SZZ can miss or misattribute defects.",
+    "Feature formulas are supported by upstream source. Row-wise parity with a live ActiveMQ checkout and the exact historical tool configuration remain unverified."
+  ],
+  "sources": {
+    "dataset": "https://github.com/smartshark/promise-challenge/blob/main/dataset.md",
+    "archive": "https://api.github.com/repos/smartshark/promise-challenge/contents/data/activemq.csv.gz",
+    "challenge_protocol": "https://github.com/smartshark/promise-challenge/blob/main/CfP.md",
+    "feature_implementation": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py",
+    "traversal": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/traversal.py",
+    "label_implementation": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/connectors/smartshark.py",
+    "feature_date_limit": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/smartshark_mining.py",
+    "dependency_versions": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/requirements.txt"
+  },
+  "validation": {
+    "overlapping_commits": 0,
+    "chronological_and_timestamp_windows": true,
+    "identical_schemas": true,
+    "both_classes": true,
+    "model_inputs_allowlisted": true,
+    "actual_label_availability_verified": false
+  }
+}

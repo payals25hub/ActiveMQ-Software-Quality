@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "threads_per_model": 2,
+  "horizon_days": 365,
+  "undersampling_negatives_per_positive": 4,
+  "recall_constraints": [0.4, 0.5, 0.6, 0.7],
+  "deployment_recall_floor": 0.5,
+  "review_budgets": [0.05, 0.1, 0.2],
+  "groups": {
+    "A": ["file_additions", "file_deletions", "file_churn", "commit_additions", "commit_deletions", "commit_changed_files", "commit_churn_entropy"],
+    "B_exclude": ["current_loc", "previous_loc", "current_method_count", "current_class_count", "current_cyclomatic_complexity", "churn_to_previous_loc", "complexity_per_method"]
+  },
+  "models": {
+    "logistic": [{"C": 0.1}, {"C": 1.0}],
+    "random_forest": [{"n_estimators": 100, "max_depth": 8, "min_samples_leaf": 5}, {"n_estimators": 100, "max_depth": 14, "min_samples_leaf": 5}],
+    "xgboost": [{"n_estimators": 140, "max_depth": 3}, {"n_estimators": 140, "max_depth": 5}],
+    "lightgbm": [{"n_estimators": 140, "num_leaves": 15}, {"n_estimators": 140, "num_leaves": 31}]
+  }
+}

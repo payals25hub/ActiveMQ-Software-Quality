@@ -1,0 +1,8 @@
+feature_a,feature_b,spearman
+commit_changed_files,commit_changed_directories,0.9624778082154695
+commit_changed_files,commit_churn_entropy,0.9387836071062036
+commit_changed_directories,commit_churn_entropy,0.9233363877916485
+current_loc,current_cyclomatic_complexity,0.9160126211195574
+current_loc,current_method_count,0.901104456510879
+prior_file_changes,prior_file_developers,0.8861419769832176
+current_method_count,current_cyclomatic_complexity,0.874933768262449

@@ -1,0 +1,74 @@
+{
+  "status": "provisional",
+  "features": [
+    {
+      "name": "la",
+      "definition": "File modification added lines from PyDriller mod.added.",
+      "data_type": "int64",
+      "live_extraction": "Replay the parent patch with matching rename and language-filter handling. Read added lines for the tracked file.",
+      "source": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py"
+    },
+    {
+      "name": "ld",
+      "definition": "File modification removed lines from PyDriller mod.removed.",
+      "data_type": "int64",
+      "live_extraction": "Replay the parent patch with matching rename and language-filter handling. Read removed lines for the tracked file.",
+      "source": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py"
+    },
+    {
+      "name": "kamei_nf",
+      "definition": "Number of entries in commit.modifications before filtering down to emitted file rows.",
+      "data_type": "int64",
+      "live_extraction": "Count the original PyDriller modification list, including non-emitted files.",
+      "source": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py"
+    },
+    {
+      "name": "kamei_nd",
+      "definition": "Number of distinct immediate directory basenames in commit.modifications. Root files use '/'.",
+      "data_type": "int64",
+      "live_extraction": "Use the old path for deletions and the new path otherwise. Deduplicate immediate directory basenames across the modification list.",
+      "source": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py"
+    },
+    {
+      "name": "kamei_ns",
+      "definition": "Number of distinct full directory paths in commit.modifications. Root files use the empty string.",
+      "data_type": "int64",
+      "live_extraction": "Use the old path for deletions and the new path otherwise. Deduplicate full paths excluding each filename.",
+      "source": "https://github.com/atrautsch/Gierlappen/blob/e3fb6e0f6daa51c7f8899962409d19d5d3561887/util/tracking.py"
+    }
+  ],
+  "metadata_columns": {
+    "commit": "string",
+    "committer_date": "UTC ISO-8601",
+    "file": "string",
+    "oldest_name": "string",
+    "change_type": "string"
+  },
+  "target": {
+    "name": "observed_szz_fix_within_180d",
+    "data_type": "int8",
+    "horizon_days": 180,
+    "window": "(committer_date, committer_date + 180 days]",
+    "definition": "Whether the commit-file record receives an observed SZZ bug-fix link within 180 days.",
+    "zero": "No observed qualifying link within 180 days. Later fixes and undetected defects are possible.",
+    "one": "At least one observed SZZ bug-fix link has a fixing-commit timestamp within 180 days."
+  },
+  "dropped_during_training_feature_screen": {},
+  "column_order": [
+    "commit",
+    "committer_date",
+    "file",
+    "oldest_name",
+    "change_type",
+    "la",
+    "ld",
+    "kamei_nf",
+    "kamei_nd",
+    "kamei_ns",
+    "observed_szz_fix_within_180d"
+  ],
+  "live_extraction_common": "Use Git patches via the upstream PyDriller 1.15.4 behavior. Reconcile root/merge behavior, rename detection, non-emitted changes, Java extraction filters and patch settings before deployment.",
+  "scaling": null,
+  "imputation": null,
+  "resampling": null
+}
